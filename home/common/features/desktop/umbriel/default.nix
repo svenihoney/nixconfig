@@ -37,20 +37,27 @@
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
       };
       output = {
-        eDP-1 = {
+        "AU Optronics 0x42EB Unknown" = {
           mode = "3840x2160@60";
           position = [0 0];
           scale = 2.0;
           transform = "normal";
           workspaces = 10;
         };
-        # desc:Philips Consumer Electronics Company PHL 258B6QU UHB1625057564 = {
-        # 	mode = "2560x1440@60";
-        # 	position = [ 3840 0 ];
-        # 	scale = 1.0;
-        # 	transform = "90";
-        # 	workspaces = 10;
-        # };
+        "Lenovo Group Limited T24i-10 VT490352" = {
+          mode = "1920x1080@60";
+          position = [1920 0];
+          # scale = 2.0;
+          transform = "normal";
+          # workspaces = 10;
+        };
+        "Lenovo Group Limited TIO24Gen3 V3018ATR" = {
+          mode = "1920x1080@60";
+          position = [3840 0];
+          # scale = 2.0;
+          transform = "90";
+          # workspaces = 10;
+        };
       };
       layout = {
         mode = "dwindle";
@@ -90,11 +97,12 @@
         };
         device = [
           {
-            name = "brian-low-sofle-choc";
-            layout = "de,de";
-            variant = "koy,neo_qwertz";
+            name = "Brian Low Sofle Choc";
+            layout = "de";
+            variant = "koy";
           }
         ];
+        focus.follows_mouse = "always";
       };
       keybinds = {
         "Mod+Backspace" = "spawn noctalia msg panel-toggle session";
@@ -175,10 +183,10 @@
         "Mod+Shift+8" = "window-move-to-workspace 8";
         "Mod+Shift+9" = "window-move-to-workspace 9";
         "Mod+Shift+0" = "window-move-to-workspace 10";
-        "Mod+Down" = "window-focus-down";
-        "Mod+Left" = "window-focus-left";
-        "Mod+Right" = "window-focus-right";
-        "Mod+Up" = "window-focus-up";
+        "Mod+Down" = "window-focus-or-output-down";
+        "Mod+Left" = "window-focus-or-output-left";
+        "Mod+Right" = "window-focus-or-output-right";
+        "Mod+Up" = "window-focus-or-output-up";
         "Mod+Shift+Down" = "window-move-down";
         "Mod+Shift+Left" = "column-move-left";
         "Mod+Shift+Right" = "column-move-right";
