@@ -361,7 +361,7 @@
       {
         key = "[d";
         mode = ["n"];
-        action = "<Cmd>lua vim.diagnostic.goto_prev()<CR>";
+        action = "<Cmd>lua vim.diagnostic.jump({ count = -1, float = true })<CR>";
         options = {
           silent = true;
           desc = "Previous Diagnostic";
@@ -370,7 +370,7 @@
       {
         key = "]d";
         mode = ["n"];
-        action = "<Cmd>lua vim.diagnostic.goto_next()<CR>";
+        action = "<Cmd>lua vim.diagnostic.jump({ count = 1, float = true })<CR>";
         options = {
           silent = true;
           desc = "Next Diagnostic";
@@ -379,7 +379,7 @@
       {
         key = "öd";
         mode = ["n"];
-        action = "<Cmd>lua vim.diagnostic.goto_prev()<CR>";
+        action = "<Cmd>lua vim.diagnostic.jump({ count = -1, float = true })<CR>";
         options = {
           silent = true;
           desc = "Previous Diagnostic";
@@ -388,7 +388,7 @@
       {
         key = "äd";
         mode = ["n"];
-        action = "<Cmd>lua vim.diagnostic.goto_next()<CR>";
+        action = "<Cmd>lua vim.diagnostic.jump({ count = 1, float = true })<CR>";
         options = {
           silent = true;
           desc = "Next Diagnostic";

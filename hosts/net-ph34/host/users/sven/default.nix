@@ -48,4 +48,5 @@ in {
   # };
 
   home-manager.users.sven = import ../../../../../home/sven/${config.networking.hostName}.nix;
+
 }

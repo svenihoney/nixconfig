@@ -3,22 +3,24 @@
     ../common/global
     ../common/standard-desktop.nix
 
-    ../common/features/desktop/hyprland
+    # ../common/features/desktop/hyprland
     ../common/features/desktop/common/networkmanager.nix
     # ./features/desktop/common/wayland-wm/wofi.nix
     # ./features/desktop/wireless
     ../common/features/productivity
     ../common/features/productivity/mail.nix
     ../common/features/media
+    ../common/features/media/dj.nix
     # ./features/pass
     ../common/features/games
     # TODO: For standard
+    ../common/features/desktop/umbriel
     ../common/features/desktop/common/nextcloud-client.nix
     # ./features/desktop/common/kubernetes.nix
     # ./features/desktop/common/wayland-wm/qutebrowser.nix
     ../common/features/desktop/common/browser.nix
-    ../common/features/desktop/common/virtualisation.nix
-    ../common/features/desktop/common/linphone.nix
+    # ../common/features/desktop/common/virtualisation.nix
+    # ../common/features/desktop/common/linphone.nix
     ../common/features/desktop/extended.nix
     ../common/features/development
     # ./features/development/syncthing.nix

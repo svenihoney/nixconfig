@@ -38,14 +38,18 @@
       withExternalGnupg = true;
       extensions = [
         pkgs.keepassxc-mail
-        pkgs.thunderbird-de
+        # pkgs.thunderbird-de
         # pkgs.nur.repos.rycee.thunderbird-addons.cardbook
         # pkgs.nur.repos.sigprof.thunderbird-langpack-de
         # pkgs.nur.repos.rycee.thunderbird-addons.tb-langpack-de
-        pkgs.nur.repos.rycee.thunderbird-addons.dictionary-german
       ];
 
       settings = {
+        # Spell check: load hunspell dictionaries from nixpkgs. TB finds no
+        # bundled dictionaries and the NUR dictionary add-on does not register
+        # with the spell-check engine on TB 160.
+        "spellchecker.dictionary_path" = "${pkgs.hunspellDicts.de_DE}/share/hunspell";
+        "spellchecker.dictionary" = "de-DE";
         "mail.show_headers" = 1;
         "mail.phishing.detection.enabled" = true;
         "mail.openMessageBehavior" = 0;

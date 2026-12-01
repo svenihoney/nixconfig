@@ -5,20 +5,20 @@
   pkgs,
   ...
 }: {
-  imports = [
-    inputs.noctalia.homeModules.default
-  ];
+  # imports = [
+  #   inputs.noctalia.homeModules.default
+  # ];
 
-  nix.settings = {
-    builders-use-substitutes = true;
-    extra-substituters = ["https://noctalia.cachix.org"];
-    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
-  };
+  # nix.settings = {
+  #   builders-use-substitutes = true;
+  #   extra-substituters = ["https://noctalia.cachix.org"];
+  #   extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+  # };
 
   programs.noctalia = {
     enable = true;
     # package = pkgs.noctalia;
-    systemd.enable = config.programs.noctalia.enable;
+    systemd.enable = true;
     settings = fromTOML (builtins.readFile ./noctalia-config.toml);
   };
 

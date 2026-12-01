@@ -101,5 +101,4 @@
 
     targets.gnome.enable = true;
   };
-
 }

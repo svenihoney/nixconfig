@@ -20,7 +20,7 @@
 
   programs.umbriel = {
     enable = true;
-    # package = pkgs.umbriel;
+    package = pkgs.umbriel;
     # systemd.enable = config.programs.umbriel.enable;
     # settings = fromTOML (builtins.readFile ./umbriel-config.toml);
 

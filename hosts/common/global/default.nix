@@ -9,7 +9,7 @@
     [
       # inputs.home-manager-stable.nixosModules.home-manager
       # ./acme.nix
-      ./auto-upgrade.nix
+      # ./auto-upgrade.nix
       ./fish.nix
       ./zsh.nix
       ./locale.nix
