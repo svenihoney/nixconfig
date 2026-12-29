@@ -186,6 +186,11 @@
     #   url = "github:Leoguy77/pi-packages.nix";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+    strata = {
+      url = "github:j0nnyIO/Strata-nix";
+      # Optional, to download less. Neither the module nor the overlay uses this input.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {self, ...}: let
@@ -224,6 +229,7 @@
           inputs.stylix.nixosModules.stylix
           inputs.home-manager.nixosModules.home-manager
           inputs.ragenix.nixosModules.default
+          # inputs.strata.nixosModules.strata-options
 
           ./hosts/${hostName}
         ];

@@ -53,13 +53,11 @@
     # Devenv
     programs.devenv = {
       enable = true;
-      # enableFishIntegration = true;
-      enableZshIntegration = true;
+      enableFishIntegration = false;
+      enableZshIntegration = false;
     };
-    programs.fish = {
-      interactiveShellInit = lib.mkAfter ''devenv hook fish | source'';
-      shellAbbrs.ds = "devenv shell";
-    };
+    programs.fish.shellAbbrs.ds = "devenv shell";
+    programs.zsh.zsh-abbr.abbreviations.ds = "devenv shell";
 
     programs.git.settings = {
       difftool.prompt = false;

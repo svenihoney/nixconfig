@@ -33,6 +33,5 @@ in {
     ./nvim
     # ./lazyvim
     # ./nvf
-    # ./lazyvim
   ];
 }

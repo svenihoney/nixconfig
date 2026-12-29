@@ -26,11 +26,13 @@
   programs.neovide.enable = true;
 
   # home.packages = with pkgs; [kdePackages.dolphin];
-  home.packages = with pkgs; [nautilus];
+  # home.packages = with pkgs; [nautilus];
+  home.packages = with pkgs; [nemo];
   xdg.mimeApps.defaultApplications = {
     "text/plain" = "neovide.desktop";
     # "inode/directory" = "dolphin.desktop";
-    "inode/directory" = "nautilus.desktop";
+    # "inode/directory" = "nautilus.desktop";
+    "inode/directory" = "nemo.desktop";
   };
   # home.packages = with pkgs; [pcmanfm udiskie neovide];
   # xdg.mimeApps.defaultApplications = {

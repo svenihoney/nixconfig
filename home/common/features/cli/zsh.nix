@@ -7,6 +7,7 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    # zprof.enable = true;
 
     # History-Vorschläge aus der History (wie fish / zsh-autosuggestions)
     autosuggestion.enable = true;
@@ -54,7 +55,6 @@
         hms = "home-manager --flake . switch";
 
         j = "just";
-        ds = "devenv shell";
 
         sc = "systemctl";
         jc = "journalctl";

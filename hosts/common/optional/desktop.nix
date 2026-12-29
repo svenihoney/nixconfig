@@ -4,6 +4,10 @@
   pkgs,
   ...
 }: {
+  imports = [
+    ./ydotool.nix
+  ];
+
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;

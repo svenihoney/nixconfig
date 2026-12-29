@@ -2,11 +2,13 @@
   imports = [
     # ./bash.nix
     ./bat.nix
+    ./broot.nix
     ./direnv.nix
     ./fish.nix
     ./zsh.nix
     ./nushell.nix
     ./fzf.nix
+    # ./skim.nix
     ./atuin.nix
     # ./gh.nix
     ./git.nix

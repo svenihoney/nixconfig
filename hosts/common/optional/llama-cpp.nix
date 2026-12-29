@@ -37,6 +37,19 @@
 
           sleep-idle-seconds = "120";
         };
+        # Ternary Bonsai 2.5 27B
+        "Bonsai2.5" = {
+          hf = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0";
+          alias = "Bonsai2.5";
+          n-gpu-layers = "99";
+          ctx-size = "131072";
+          flash-attn = "on";
+          cache-type-k = "q8_0";
+          cache-type-v = "q8_0";
+          jinja = "on";
+
+          sleep-idle-seconds = "120";
+        };
       };
     };
   };

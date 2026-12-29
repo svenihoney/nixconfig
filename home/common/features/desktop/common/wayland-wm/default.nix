@@ -21,7 +21,8 @@
     # ./walker
 
     ./zathura.nix
-    ./vimiv.nix
+    # ./vimiv.nix
+    ./swayimg.nix
     # ./wezterm.nix
     ./kitty.nix
     ./ghostty.nix
@@ -34,7 +35,7 @@
     # grim
     # slurp
     # gtk3 # For gtk-launch
-    mimeo
+    # mimeo
     # primary-xwayland
     pulseaudio
     # waypipe

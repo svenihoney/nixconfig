@@ -46,6 +46,9 @@ in
         // lib.attrsets.optionalAttrs (lib.elem pkgs.nautilus config.home.packages) {
           "F5" = pkgs.nautilus;
         }
+        // lib.attrsets.optionalAttrs (lib.elem pkgs.nemo config.home.packages) {
+          "F5" = pkgs.nemo;
+        }
         // lib.attrsets.optionalAttrs (lib.elem pkgs.spotify config.home.packages) {
           "F7" = pkgs.spotify;
         }
@@ -54,6 +57,10 @@ in
         };
         commands = {
           "F12" = "${hyprctl} switchxkblayout current next";
+
+          # "SHIFT + F12" = "${lib.getExe pkgs.handy} --toggle-transcription";
+          # "Z" = "sh -c \"sleep 0.3; ${lib.getExe pkgs.handy} --toggle-transcription\"";
+          "Z" = "${lib.getExe pkgs.handy} --toggle-transcription";
 
           "Print" =
             "${grimblast} --notify --freeze save area - | ${satty_cmd} --action-on-enter save-to-clipboard --output-filename /tmp/satty-area-$(date '+%Y%m%d-%H:%M:%S').png";

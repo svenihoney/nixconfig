@@ -7,6 +7,7 @@
     # ./firefox.nix
     # ./font.nix
     ./gtk.nix
+    ./handy.nix
     # ./kdeconnect.nix
     # ./pavucontrol.nix
     ./playerctl.nix

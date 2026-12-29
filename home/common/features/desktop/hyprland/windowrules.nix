@@ -70,6 +70,7 @@
         name = "windowrule-15";
         workspace = "2";
         match.class = "^zen(-beta)?$";
+        match.initial_title = "negative:^Little Zen$";
       }
       {
         name = "windowrule-16";

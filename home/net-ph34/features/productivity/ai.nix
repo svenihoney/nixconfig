@@ -60,6 +60,7 @@
           apiKey = "ollama";
           models = [
             {id = "Qwen3.8-27B";}
+            {id = "Bonsai2.5";}
           ];
         };
         requesty = {
@@ -72,11 +73,22 @@
             {id = "nvidia/nemotron-3.5-lightning-30b-a3b";}
           ];
         };
+        strata = {
+          name = "strata";
+          baseUrl = "http://localhost:8081/v1";
+          api = "openai-completions";
+          apiKey = "strata";
+          models = [
+            {id = "qwen4-35b-a3b-compact";}
+          ];
+        };
       };
     };
     settings = {
-      defaultProvider = "ollama";
-      defaultModel = "gemma4:12b";
+      # defaultProvider = "ollama";
+      # defaultModel = "gemma4:12b";
+      defaultProvider = "llama-cpp";
+      defaultModel = "Bonsai2.5";
       packages = [
         # "opencode-pi"
         "npm:pi-web-access"

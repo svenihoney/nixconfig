@@ -158,14 +158,14 @@ in {
       home.file = lib.mkIf config.programs.pi-coding-agent.enable {
         "${config.programs.pi-coding-agent.configDir}/mcp.json".text = builtins.toJSON {
           mcpServers = {
-            nixos = {
-              command = "${lib.getExe pkgs.mcp-nixos}";
-            };
+            # nixos = {
+            #   command = "${lib.getExe pkgs.mcp-nixos}";
+            # };
           };
         };
 
         "${config.programs.pi-coding-agent.configDir}/extensions/pi-permission-system/config.json".text = builtins.toJSON {
-          yoloMode = true;
+          # yoloMode = true;
           permission = {
             "*" = "allow";
             path = {

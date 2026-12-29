@@ -54,11 +54,11 @@ in {
   #   tools.enable = true;
   #   service.enable = true;
   # };
-  services.ollama = {
-    acceleration = "rocm";
-    # acceleration = "vulkan";
-    host = "[::]";
-  };
+  # services.ollama = {
+  #   acceleration = "rocm";
+  #   # acceleration = "vulkan";
+  #   host = "[::]";
+  # };
   ai-client.enable = true;
   ai-server.enable = true;
 

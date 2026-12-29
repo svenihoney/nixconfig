@@ -62,7 +62,6 @@
         hms = "home-manager --flake . switch";
 
         j = "just";
-        ds = "devenv shell";
 
         sc = "systemctl";
         jc = "journalctl";

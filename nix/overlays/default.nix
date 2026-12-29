@@ -38,9 +38,41 @@ in {
   # hyprpaper = inputs.hyprpaper.overlays.hyprpaper;
 
   # Modifies existing packages
-  modifications = final: prev: {
+  # modifications = final: prev: let
+  modifications = final: prev: let
+    disableMetadataCheck = pkg:
+      pkg.overrideAttrs (old: {
+        pythonMetadataCheckPhase = "";
+        nativeBuildInputs = builtins.filter (
+          drv: !(drv ? pname && drv.pname == "pythonMetadataCheckHook")
+        ) (old.nativeBuildInputs or []);
+      });
+
+    # List affected attribute names under python3Packages
+    brokenPythonPkgs = [
+      "cmake-format"
+      # "some-other-python-pkg"
+    ];
+  in {
+    # Top-level package (if referenced directly as pkgs.cmake-format)
+    cmake-format = disableMetadataCheck prev.cmake-format;
+
+    # Override multiple packages under python3Packages at once
+    python3Packages = prev.python3Packages.overrideScope (
+      pyFinal: pyPrev:
+        builtins.listToAttrs (map (name: {
+            inherit name;
+            value = disableMetadataCheck pyPrev.${name};
+          })
+          brokenPythonPkgs)
+    );
+
     # viddy = prev.viddy.overrideAttrs (old: {
     #   buildInputs = (old.buildInputs or [ ]) ++ [ prev.sqlite ];
+    # });
+    # cmake-format = prev.cmake-format.overridePythonAttrs (old: {
+    #   nativeBuildInputs = - [prev.pythonMetadataCheckHook];
+    #   # Alternatively, you can clear or bypass it if you clear out the hook from nativeBuildInputs
     # });
   };
 }

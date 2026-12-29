@@ -74,7 +74,7 @@
         # ASV
         "asv" = {
           HostName = "ssh.asv-bonn.de";
-          Port = 53022;
+          Port = 2222;
         };
 
         # TaxDigits

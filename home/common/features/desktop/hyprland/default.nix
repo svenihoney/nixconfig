@@ -6,6 +6,7 @@
 }: let
   uwsm = "${lib.getExe pkgs.uwsm}";
   keepassxc = "${lib.getExe pkgs.keepassxc}";
+  handy = "${lib.getExe pkgs.handy}";
 in {
   imports = [
     ../common
@@ -155,6 +156,7 @@ in {
                 hl.exec_cmd("${uwsm} finalize SSH_AUTH_SOCK")
                 -- hl.exec_cmd("${lib.getExe pkgs.fish} -c ${keepassxc}")
                 hl.exec_cmd("${keepassxc}")
+                hl.exec_cmd("${handy}")
               end
             '')
           ];

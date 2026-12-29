@@ -4,14 +4,14 @@
   lib,
   config,
   ...
-}:
-{
+}: {
   imports = [
     inputs.hardware.nixosModules.common-cpu-amd
     inputs.hardware.nixosModules.common-gpu-amd
     inputs.hardware.nixosModules.common-pc-ssd
 
     inputs.home-manager.nixosModules.home-manager
+    inputs.strata.nixosModules.x86_64-linux.strata-options
 
     inputs.musnix.nixosModules.musnix
 
@@ -101,7 +101,6 @@
       efi.efiSysMountPoint = "/efi";
 
       timeout = 1;
-
     };
     kernelPackages = pkgs.linuxPackages_latest;
     # kernelPackages = pkgs.linuxKernel.packages.linux_xanmod_stable;
@@ -117,7 +116,7 @@
     # }
     resumeDevice = "/dev/disk/by-uuid/6e52b611-7ab8-4cb5-867c-b5c0f5e7bda7";
     # supportedFilesystems = ["zfs"];
-    supportedFilesystems = [ "nfs" ];
+    supportedFilesystems = ["nfs"];
     # lanzaboote = {
     #   enable = true;
     #   pkiBundle = "/var/lib/sbctl";
@@ -159,7 +158,7 @@
         KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fc32", ATTRS{idProduct}=="0287", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
         KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2717", ATTRS{idProduct}=="d001", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
       '';
-      packages = [ pkgs.qmk-udev-rules ];
+      packages = [pkgs.qmk-udev-rules];
     };
     udisks2.enable = true;
     fwupd.enable = true;
@@ -184,15 +183,15 @@
           volume."/" = {
             # target = "ssh://myhost/mnt/mybackups";
             subvolume = {
-              home = { };
-              "home/sven/virtualmachines" = { };
+              home = {};
+              "home/sven/virtualmachines" = {};
             };
             snapshot_dir = "/.snapshots";
           };
           volume."/home/sven/kunden/vorwerk/image" = {
             # target = "ssh://myhost/mnt/mybackups";
             subvolume = {
-              "." = { };
+              "." = {};
             };
             snapshot_dir = "/home/sven/kunden/vorwerk/image/.snapshots";
           };
@@ -237,4 +236,13 @@
   stylix.targets.kmscon.enable = false; # Workaround for 26.05 -> .11 change issue
 
   system.stateVersion = "23.11";
+
+  programs.strata = {
+    enable = true;
+    family = "qwen4-35b-a3b";
+    model = "Compact";
+    context = 65536;
+    port = 8088;
+    build = true;
+  };
 }
